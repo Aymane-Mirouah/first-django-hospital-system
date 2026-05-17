@@ -1,0 +1,23 @@
+{% extends 'base.html'%}
+
+{% block title%}
+
+HOSPITAL | Modification
+
+{%endblock%}
+
+{%block content%}
+<div class="card mt-3">
+    <div class="card-header ">
+        <h2>Modifier les donnee du Patient : {{patient.nom|upper}} </h2>
+    </div>
+    <div class="card-body">
+        <form method="post" action="{%url 'update_patient' patient.pk%}">
+    {%csrf_token%}
+    {{form.as_p}}
+    <button type="submit" class="btn btn-primary col-12">Modifier Patient</button>
+</form>
+
+    </div>
+</div>
+{%endblock%}

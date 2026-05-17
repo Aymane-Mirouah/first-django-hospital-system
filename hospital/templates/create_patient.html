@@ -1,0 +1,23 @@
+{% extends 'base.html'%}
+
+{% block title%}
+
+HOSPITAL | Creation
+
+{%endblock%}
+
+{%block content%}
+<div class="card mt-3">
+    <div class="card-header ">
+        <h2>Ajouter Un Patient</h2>
+    </div>
+    <div class="card-body">
+        <form method="post">
+    {%csrf_token%}
+    {{form.as_p}}
+    <button type="submit" class="btn btn-primary col-12">Ajouter Patient</button>
+</form>
+
+    </div>
+</div>
+{%endblock%}
